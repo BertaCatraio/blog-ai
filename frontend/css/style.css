@@ -1,0 +1,842 @@
+/* ---------------------------------------------------------------
+   Blog IA
+   Paleta: papel azulado, tinta azul-marinho, azul ultramarino
+   Tipografia: Bricolage Grotesque (interface e títulos), Literata (leitura)
+---------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --paper: #edf0f4;
+  --surface: #ffffff;
+  --ink: #121a33;
+  --muted: #566077;
+  --line: #c8cfdb;
+  --blue: #2b35c9;
+  --blue-deep: #1f27a0;
+  --on-blue-soft: #d9ddf7;
+  --focus: #ffc21a;
+  --error: #b3261e;
+
+  --font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-read: "Literata", Georgia, "Times New Roman", serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-read);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, h3, p, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 20;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  border-radius: 4px;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* ---------------------------------------------------------------
+   Cabeçalho
+---------------------------------------------------------------- */
+
+.site-header {
+  padding-block: 1rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-name {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------
+   Botões
+---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn--small {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--solid {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.btn--solid:hover:not(:disabled) {
+  background: var(--blue-deep);
+  border-color: var(--blue-deep);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn--outline:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------------------------------------------------------------
+   Hero
+---------------------------------------------------------------- */
+
+.hero {
+  background: var(--blue);
+  color: var(--paper);
+  padding-block: clamp(3rem, 9vw, 7rem);
+}
+
+.hero :focus-visible {
+  outline-color: var(--focus);
+}
+
+.hero h1 {
+  max-width: 14ch;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.hero-text {
+  max-width: 46ch;
+  margin-top: 1.75rem;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  color: var(--on-blue-soft);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+.hero .btn--solid {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--blue);
+}
+
+.hero .btn--solid:hover:not(:disabled) {
+  background: #fff;
+  border-color: #fff;
+}
+
+.hero .btn--outline {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.hero .btn--outline:hover:not(:disabled) {
+  background: var(--paper);
+  color: var(--blue);
+}
+
+/* ---------------------------------------------------------------
+   Publicações
+---------------------------------------------------------------- */
+
+.posts {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.posts h2 {
+  margin-bottom: 1.5rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.post {
+  display: grid;
+  gap: 0.5rem 2.5rem;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.post:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.post-date {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.post-excerpt {
+  max-width: 62ch;
+  margin-top: 0.6rem;
+}
+
+.post-meta {
+  margin-top: 0.6rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .post {
+    grid-template-columns: 10rem 1fr;
+  }
+}
+
+.status {
+  padding-block: 1rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+#load-more {
+  margin-top: 1.5rem;
+}
+
+/* ---------------------------------------------------------------
+   Rodapé
+---------------------------------------------------------------- */
+
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------
+   Diálogos de login e cadastro
+---------------------------------------------------------------- */
+
+dialog {
+  width: min(26rem, calc(100% - 2rem));
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(18, 26, 51, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(18, 26, 51, 0.55);
+}
+
+.dialog-body {
+  padding: 1.75rem;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.dialog-head h2 {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.025em;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field {
+  margin-bottom: 1.1rem;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 1rem; /* 16px evita o zoom automático no iOS */
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: 3px solid rgba(43, 53, 201, 0.25);
+  outline-offset: 0;
+  border-color: var(--blue);
+}
+
+.field input:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--error);
+}
+
+.hint {
+  margin-top: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.form-error {
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  background: #fbeceb;
+  color: var(--error);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.dialog-switch {
+  margin-top: 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--blue-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-in 0.18s ease-out;
+  }
+
+  dialog[open]::backdrop {
+    animation: fade-in 0.18s ease-out;
+  }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------
+   Mensagem temporária
+---------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 30;
+  max-width: calc(100% - 2rem);
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  transform: translateX(-50%);
+  box-shadow: 0 10px 30px rgba(18, 26, 51, 0.3);
+}
+
+/* ---------------------------------------------------------------
+   Ajustes do cabeçalho e ligações com aspecto de botão
+---------------------------------------------------------------- */
+
+a.btn {
+  text-decoration: none;
+}
+
+.header-inner {
+  flex-wrap: wrap;
+}
+
+.account-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+@media (max-width: 480px) {
+  .user-name {
+    max-width: 6rem;
+  }
+}
+
+.btn--danger {
+  background: var(--error);
+  border-color: var(--error);
+  color: #fff;
+}
+
+.btn--danger:hover:not(:disabled) {
+  background: #8f1d17;
+  border-color: #8f1d17;
+}
+
+/* ---------------------------------------------------------------
+   Dashboard do administrador
+---------------------------------------------------------------- */
+
+.admin {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.admin h1 {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-denied p {
+  max-width: 48ch;
+  margin-top: 0.75rem;
+}
+
+.admin-denied .btn {
+  margin-top: 1.5rem;
+}
+
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-row-main {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.admin-row-title {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.admin-row-meta {
+  margin-top: 0.15rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#admin-load-more {
+  margin-top: 1.5rem;
+}
+
+/* ---------------------------------------------------------------
+   Formulário de publicação e confirmação
+---------------------------------------------------------------- */
+
+#post-dialog {
+  width: min(40rem, calc(100% - 2rem));
+}
+
+.field textarea {
+  min-height: 12rem;
+  resize: vertical;
+  font-family: var(--font-read);
+  line-height: 1.6;
+}
+
+.dialog-title {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+}
+
+.delete-text {
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+#delete-dialog .form-error {
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------
+   Ligação do título na lista de publicações
+---------------------------------------------------------------- */
+
+.post-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.post-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---------------------------------------------------------------
+   Página de uma postagem
+---------------------------------------------------------------- */
+
+.article-page {
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 8vw, 6rem);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-notice h1 {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.article-notice p {
+  max-width: 48ch;
+  margin-top: 0.75rem;
+}
+
+.article-head {
+  max-width: 46rem;
+}
+
+.article-title {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(2rem, 5.5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.article-meta {
+  margin-top: 1rem;
+  font-family: var(--font-ui);
+  color: var(--muted);
+}
+
+.article-body {
+  max-width: 40rem;
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+  line-height: 1.75;
+}
+
+.article-body p {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.article-body p + p {
+  margin-top: 1.25em;
+}
+
+/* ---------------------------------------------------------------
+   Comentários
+---------------------------------------------------------------- */
+
+.comments {
+  max-width: 40rem;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments h2 {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+}
+
+.comments .count {
+  margin-left: 0.35rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.comment-guest {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: var(--font-ui);
+}
+
+.comment-guest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+#comment-form {
+  margin-bottom: 0.5rem;
+}
+
+.comment-list {
+  margin-top: 1.5rem;
+}
+
+.comment {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.comment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.75rem;
+  font-family: var(--font-ui);
+}
+
+.comment-author {
+  font-weight: 700;
+}
+
+.comment-date {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.comment-text {
+  margin-top: 0.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+
+.link-btn--quiet {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link-btn--quiet:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.comment-edit {
+  margin-top: 0.6rem;
+}
+
+.comment-edit .field textarea {
+  min-height: 6rem;
+}
+
+.comment-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}

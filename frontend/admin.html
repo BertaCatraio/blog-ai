@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel | Blog IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Blog IA</a>
+
+      <nav class="account" aria-label="Conta">
+        <div class="account-actions" id="user-actions" hidden>
+          <a class="btn btn--outline btn--small" href="index.html">Ver blog</a>
+          <span class="user-name" id="user-name"></span>
+          <button type="button" class="btn btn--outline btn--small" id="logout-btn">Sair</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap admin">
+    <p class="status" id="admin-status" role="status">A verificar acesso…</p>
+
+    <section class="admin-denied" id="admin-denied" hidden>
+      <h1>Área reservada</h1>
+      <p id="denied-text"></p>
+      <a class="btn btn--solid" href="index.html">Voltar ao blog</a>
+    </section>
+
+    <section id="admin-panel" hidden>
+      <div class="admin-head">
+        <h1>Painel do administrador</h1>
+        <button type="button" class="btn btn--solid" id="new-post-btn">Nova publicação</button>
+      </div>
+
+      <ul class="admin-list" id="admin-list"></ul>
+
+      <p class="status" id="list-status" role="status"></p>
+      <button type="button" class="btn btn--outline" id="admin-load-more" hidden>Ver mais publicações</button>
+    </section>
+  </main>
+
+  <!-- Criar e editar publicação -->
+  <dialog id="post-dialog" aria-labelledby="post-dialog-title" data-static>
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="post-dialog-title">Nova publicação</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <form id="post-form">
+        <div class="field">
+          <label for="post-title">Título</label>
+          <input id="post-title" name="title" type="text" required maxlength="200" autofocus>
+        </div>
+
+        <div class="field">
+          <label for="post-content">Conteúdo</label>
+          <textarea id="post-content" name="content" rows="12" required aria-describedby="content-hint"></textarea>
+          <p class="hint" id="content-hint">Separe os parágrafos com uma linha em branco.</p>
+        </div>
+
+        <p class="form-error" role="alert"></p>
+
+        <button type="submit" class="btn btn--solid btn--block">Publicar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Confirmar eliminação -->
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="dialog-body">
+      <h2 class="dialog-title" id="delete-title">Eliminar publicação?</h2>
+      <p class="delete-text" id="delete-text"></p>
+
+      <p class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--outline" data-close>Cancelar</button>
+        <button type="button" class="btn btn--danger" id="confirm-delete">Eliminar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

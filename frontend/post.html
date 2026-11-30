@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicação | Blog IA</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Literata:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/post.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">Blog IA</a>
+
+      <nav class="account" aria-label="Conta">
+        <div class="account-actions" id="guest-actions">
+          <button type="button" class="btn btn--outline btn--small" data-open="login-dialog">Entrar</button>
+          <button type="button" class="btn btn--solid btn--small" data-open="register-dialog">Criar conta</button>
+        </div>
+
+        <div class="account-actions" id="user-actions" hidden>
+          <a class="btn btn--solid btn--small" id="admin-link" href="admin.html" hidden>Painel</a>
+          <span class="user-name" id="user-name"></span>
+          <button type="button" class="btn btn--outline btn--small" id="logout-btn">Sair</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap article-page">
+    <a class="back-link" href="index.html">Voltar às publicações</a>
+
+    <p class="status" id="post-status" role="status">A carregar publicação…</p>
+
+    <section class="article-notice" id="post-missing" hidden>
+      <h1>Publicação não encontrada</h1>
+      <p id="missing-text"></p>
+    </section>
+
+    <article id="post-article" hidden>
+      <header class="article-head">
+        <h1 class="article-title" id="article-title"></h1>
+        <p class="article-meta" id="article-meta"></p>
+      </header>
+
+      <div class="article-body" id="article-body"></div>
+
+      <section class="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">Comentários <span class="count" id="comments-count" hidden></span></h2>
+
+        <div class="comment-guest" id="comment-guest">
+          <p>Entre ou crie uma conta para comentar.</p>
+          <div class="comment-guest-actions">
+            <button type="button" class="btn btn--solid" data-open="login-dialog">Entrar</button>
+            <button type="button" class="btn btn--outline" data-open="register-dialog">Criar conta</button>
+          </div>
+        </div>
+
+        <div id="comment-form-wrap" hidden>
+          <form id="comment-form">
+            <div class="field">
+              <label for="comment-text">Escreva um comentário</label>
+              <textarea id="comment-text" name="text" rows="4" maxlength="1000" required aria-describedby="comment-hint"></textarea>
+              <p class="hint" id="comment-hint">Máximo de 1000 caracteres.</p>
+            </div>
+
+            <p class="form-error" role="alert"></p>
+
+            <button type="submit" class="btn btn--solid">Comentar</button>
+          </form>
+        </div>
+
+        <ul class="comment-list" id="comment-list"></ul>
+        <p class="status" id="comments-status" role="status"></p>
+      </section>
+    </article>
+  </main>
+
+  <!-- Entrar -->
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="login-title">Entrar</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="login-phone">Telefone</label>
+          <input id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required autofocus
+                 pattern="\+?[0-9 ]{9,15}" title="Número de telefone, por exemplo 923 456 789">
+        </div>
+
+        <div class="field">
+          <label for="login-password">Senha</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+
+        <p class="form-error" role="alert"></p>
+
+        <button type="submit" class="btn btn--solid btn--block">Entrar</button>
+      </form>
+
+      <p class="dialog-switch">
+        Ainda não tem conta?
+        <button type="button" class="link-btn" data-switch="register-dialog">Criar conta</button>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Criar conta -->
+  <dialog id="register-dialog" aria-labelledby="register-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="register-title">Criar conta</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <form id="register-form">
+        <div class="field">
+          <label for="register-name">Nome</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" required autofocus minlength="2" maxlength="100">
+        </div>
+
+        <div class="field">
+          <label for="register-phone">Telefone</label>
+          <input id="register-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required
+                 pattern="\+?[0-9 ]{9,15}" title="Número de telefone, por exemplo 923 456 789">
+        </div>
+
+        <div class="field">
+          <label for="register-password">Senha</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="6" aria-describedby="password-hint">
+          <p class="hint" id="password-hint">Mínimo de 6 caracteres.</p>
+        </div>
+
+        <p class="form-error" role="alert"></p>
+
+        <button type="submit" class="btn btn--solid btn--block">Criar conta</button>
+      </form>
+
+      <p class="dialog-switch">
+        Já tem conta?
+        <button type="button" class="link-btn" data-switch="login-dialog">Entrar</button>
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Confirmar eliminação de um comentário -->
+  <dialog id="delete-comment-dialog" aria-labelledby="delete-comment-title">
+    <div class="dialog-body">
+      <h2 class="dialog-title" id="delete-comment-title">Eliminar comentário?</h2>
+      <p class="delete-text">Esta acção não pode ser desfeita.</p>
+
+      <p class="form-error" role="alert"></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn--outline" data-close>Cancelar</button>
+        <button type="button" class="btn btn--danger" id="confirm-delete-comment">Eliminar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
